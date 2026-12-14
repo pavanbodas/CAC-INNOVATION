@@ -62,6 +62,45 @@ body.light-mode .chat-bubble.user[style*="color"] {
   color: #ffffff !important;
 }
 
+/* Ensure light-mode cards & portal panels clear dark gradients and stay readable */
+body.light-mode .card,
+body.light-mode [class*="card"],
+body.light-mode main section > div > div[style*="background"],
+body.light-mode main div[style*="background"] {
+  background-image: none !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Fix invisible buttons in Light Mode (such as "+ New Support Ticket") */
+body.light-mode .card button:not(.btn-primary):not(.btn-secondary):not(.btn-cyan),
+body.light-mode .card .btn:not(.btn-primary):not(.btn-secondary):not(.btn-cyan),
+body.light-mode main button:not(.btn-primary):not(.btn-secondary):not(.btn-cyan) {
+  background: linear-gradient(135deg, #7c3aed, #0891b2) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+body.light-mode .card p,
+body.light-mode .card span,
+body.light-mode .card small,
+body.light-mode [class*="card"] p,
+body.light-mode [class*="card"] span,
+body.light-mode [class*="card"] small {
+  color: #475569;
+}
+
+body.light-mode .card h1,
+body.light-mode .card h2,
+body.light-mode .card h3,
+body.light-mode .card h4,
+body.light-mode [class*="card"] h1,
+body.light-mode [class*="card"] h2,
+body.light-mode [class*="card"] h3,
+body.light-mode [class*="card"] h4 {
+  color: #0f172a !important;
+}
+
 body.light-mode .form-control::placeholder {
   color: #64748b;
 }
@@ -152,10 +191,18 @@ body.light-mode .chat-bubble.bot {
   }
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -163,6 +210,7 @@ body {
   color: var(--text-main);
   font-family: var(--font-family);
   line-height: 1.6;
+  max-width: 100%;
   overflow-x: hidden;
   background-image:
     radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.12) 0%, transparent 40%),
@@ -172,6 +220,22 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+pre,
+code {
+  max-width: 100%;
+  overflow-x: auto;
+  word-break: break-word;
 }
 
 a {
@@ -196,6 +260,7 @@ a {
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-color);
   padding: 0.75rem 0;
+  width: 100%;
 }
 
 .nav-container {
@@ -213,12 +278,14 @@ a {
   font-weight: 800;
   font-size: 1.15rem;
   letter-spacing: -0.02em;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 .brand-logo img {
   height: 38px;
   width: 38px;
+  flex-shrink: 0;
   border-radius: 8px;
   object-fit: cover;
   border: 1px solid var(--border-glow);
@@ -228,6 +295,7 @@ a {
 .brand-title {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brand-title .main-name {
@@ -300,6 +368,7 @@ body.light-mode .brand-title .main-name {
   width: 28px;
   height: 21px;
   padding: 0;
+  flex-shrink: 0;
   z-index: 1001;
 }
 
@@ -338,6 +407,7 @@ body.light-mode .brand-title .main-name {
   transition: var(--transition);
   border: 1px solid transparent;
   text-align: center;
+  max-width: 100%;
 }
 
 .btn:disabled {
@@ -396,6 +466,7 @@ body.light-mode .brand-title .main-name {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  max-width: 100%;
 }
 
 .badge-purple {
@@ -434,6 +505,7 @@ body.light-mode .badge-green {
 /* Typography & Section Headers */
 .section {
   padding: 5rem 0;
+  width: 100%;
 }
 
 .section-header {
@@ -467,6 +539,7 @@ body.light-mode .section-header h2 {
 .hero {
   padding: 6.5rem 0 4.5rem 0;
   position: relative;
+  width: 100%;
 }
 
 .hero-grid {
@@ -476,12 +549,17 @@ body.light-mode .section-header h2 {
   align-items: center;
 }
 
+.hero-content {
+  min-width: 0;
+}
+
 .hero-content h1 {
   font-size: 3.35rem;
   font-weight: 850;
   line-height: 1.15;
   margin: 1.25rem 0;
   letter-spacing: -0.03em;
+  word-wrap: break-word;
 }
 
 .hero-highlight {
@@ -515,6 +593,7 @@ body.light-mode .hero-highlight {
   display: flex;
   justify-content: center;
   align-items: center;
+  min-width: 0;
 }
 
 .hero-cube-wrap {
@@ -582,7 +661,7 @@ body.light-mode .stat-value {
 /* Card Grids */
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1.75rem;
 }
 
@@ -591,6 +670,11 @@ body.light-mode .stat-value {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
   align-items: start;
+}
+
+.grid-3 > *,
+.grid-2 > * {
+  min-width: 0;
 }
 
 .card {
@@ -602,6 +686,8 @@ body.light-mode .stat-value {
   position: relative;
   overflow: hidden;
   backdrop-filter: blur(12px);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .card:hover {
@@ -617,7 +703,8 @@ body.light-mode .stat-value {
   flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   width: 100%;
 }
 
@@ -633,6 +720,7 @@ body.light-mode .stat-value {
   font-size: 1.5rem;
   margin-bottom: 1.25rem;
   color: #22d3ee;
+  flex-shrink: 0;
 }
 
 .card-title {
@@ -640,6 +728,7 @@ body.light-mode .stat-value {
   font-weight: 700;
   margin-bottom: 0.75rem;
   color: #ffffff;
+  word-wrap: break-word;
 }
 
 .card-text {
@@ -647,6 +736,7 @@ body.light-mode .stat-value {
   font-size: 0.95rem;
   line-height: 1.6;
   margin-bottom: 1.25rem;
+  word-wrap: break-word;
 }
 
 .card-deliverables {
@@ -658,7 +748,7 @@ body.light-mode .stat-value {
   font-size: 0.85rem;
   color: #cbd5e1;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
   margin-bottom: 0.4rem;
 }
@@ -667,6 +757,7 @@ body.light-mode .stat-value {
   content: "✦";
   color: var(--secondary-cyan);
   font-size: 0.8rem;
+  flex-shrink: 0;
 }
 
 .card-outcome {
@@ -695,6 +786,7 @@ body.light-mode .stat-value {
 .form-group {
   margin-bottom: 1.25rem;
   width: 100%;
+  min-width: 0;
 }
 
 .form-label {
@@ -708,6 +800,7 @@ body.light-mode .stat-value {
 .form-control,
 .form-select {
   width: 100%;
+  max-width: 100%;
   padding: 0.75rem 1rem;
   background: rgba(14, 19, 34, 0.8);
   border: 1px solid var(--border-color);
@@ -740,11 +833,15 @@ textarea.form-control {
 
 #cac-enquiry-form div[style*="grid-template-columns"] > div {
   width: 100% !important;
+  min-width: 0;
 }
 
-/* Tables */
+/* Tables & Portal Data Streams */
 .table-responsive {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: 12px;
   border: 1px solid var(--border-color);
   background: var(--bg-card);
@@ -764,6 +861,7 @@ textarea.form-control {
   letter-spacing: 0.05em;
   padding: 0.85rem 1.25rem;
   border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
 }
 
 body.light-mode .data-table th {
@@ -775,6 +873,7 @@ body.light-mode .data-table th {
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   font-size: 0.88rem;
   color: #e2e8f0;
+  vertical-align: top;
 }
 
 body.light-mode .data-table td {
@@ -939,6 +1038,7 @@ body.light-mode .chat-chip {
 
 .chat-input-bar input {
   flex: 1;
+  min-width: 0;
   background: rgba(26, 32, 50, 0.8);
   border: 1px solid var(--border-color);
   border-radius: 8px;
@@ -1074,11 +1174,13 @@ footer > div > div:last-child > div:last-child {
     top: 100%;
     left: 0;
     width: 100%;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
     background: rgba(13, 17, 29, 0.98);
     backdrop-filter: blur(16px);
     flex-direction: column;
     align-items: center;
-    padding: 1.5rem 0;
+    padding: 1.5rem 1rem;
     gap: 1rem;
     border-bottom: 1px solid var(--border-color);
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
@@ -1097,6 +1199,7 @@ footer > div > div:last-child > div:last-child {
   .nav-links .nav-cta-item {
     display: block;
     margin-top: 0.5rem;
+    width: 100%;
   }
 
   .nav-links .nav-cta {
@@ -1112,6 +1215,12 @@ footer > div > div:last-child > div:last-child {
   footer > div > div:first-child {
     grid-template-columns: 1.5fr 1fr 1fr;
     gap: 2rem;
+  }
+
+  /* Collapse 4/5-column portal KPI strips cleanly to 2 columns on tablet */
+  main [style*="grid-template-columns"],
+  section [style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 
@@ -1131,6 +1240,7 @@ footer > div > div:last-child > div:last-child {
   .hero-content div[style*="display: flex"][style*="border-top"] {
     justify-content: center !important;
     text-align: center !important;
+    flex-wrap: wrap !important;
   }
 
   .hero-actions {
@@ -1177,15 +1287,26 @@ footer > div > div:last-child > div:last-child {
 @media (max-width: 768px) {
   .navbar,
   header {
-    padding: 1.1rem 0;
+    padding: 0.9rem 0;
   }
 
-  .grid-2 {
-    grid-template-columns: 1fr !important;
-  }
-
+  .grid-2,
+  .grid-3,
+  main [style*="grid-template-columns"],
+  section [style*="grid-template-columns"],
   #cac-enquiry-form div[style*="grid-template-columns"] {
     grid-template-columns: 1fr !important;
+  }
+
+  /* Wrap multi-button portal action bars, tabs, and filter strips */
+  main [style*="display: flex"],
+  section [style*="display: flex"],
+  .portal-tabs,
+  .tab-bar,
+  .toolbar,
+  .filter-bar {
+    flex-wrap: wrap !important;
+    gap: 0.65rem;
   }
 
   section > div > div:first-child,
@@ -1213,21 +1334,41 @@ footer > div > div:last-child > div:last-child {
     word-break: break-word;
   }
 
+  /* Ensure any portal modal fits on mobile screens without clipping */
+  [id*="modal"] > div,
+  .modal-content,
+  [role="dialog"] {
+    width: calc(100vw - 1.5rem) !important;
+    max-width: 100% !important;
+    max-height: 88vh !important;
+    overflow-y: auto !important;
+    padding: 1.25rem !important;
+  }
+
+  .hero {
+    padding: 4.5rem 0 3rem 0;
+  }
+
   .section {
     padding: 3.5rem 0 3rem 0;
   }
 
-  .section-header h2 {
-    font-size: 1.8rem;
+  .section-header {
+    margin-bottom: 2.25rem;
   }
 
-  .grid-3 {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.25rem;
+  .section-header h2 {
+    font-size: 1.75rem;
   }
 
   .data-table {
-    min-width: 600px;
+    min-width: 620px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.82rem;
   }
 }
 
@@ -1238,11 +1379,15 @@ footer > div > div:last-child > div:last-child {
   }
 
   .hero-content h1 {
-    font-size: 2.1rem !important;
+    font-size: 2.05rem !important;
   }
 
   .hero-description {
     font-size: 1rem !important;
+  }
+
+  .hero-actions {
+    width: 100%;
   }
 
   .hero-actions .btn {
@@ -1284,5 +1429,38 @@ footer > div > div:last-child > div:last-child {
     right: 15px;
     width: 52px;
     height: 52px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-logo {
+    gap: 0.5rem;
+  }
+
+  .brand-logo img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-title .main-name {
+    font-size: 0.92rem;
+  }
+
+  .brand-title .sub-name {
+    font-size: 0.54rem;
+    letter-spacing: 0.09em;
+  }
+
+  .hero-content h1 {
+    font-size: 1.75rem !important;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .badge {
+    font-size: 0.68rem;
+    padding: 0.22rem 0.6rem;
   }
 }
